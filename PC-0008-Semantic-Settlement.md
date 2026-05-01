@@ -20,3 +20,21 @@ We achieve **Semantic Settlement** through three mutually exclusive and collecti
 
 ---
 *Back to [[Home]]*
+
+## 4. The Settlement Protocol (Technical Implementation)
+The Nairobi Node utilizes a three-tier "Gate" system to move data from a mutable draft to a settled authority record.
+
+### Gate 1: Logical Shape Validation (The Librarian's Gate)
+* **Action**: The node is audited using SHACL (Shapes Constraint Language) via the **PADI-Validator-v2**.
+* **Verification**: Ensures the YAML entry contains all MECE-required fields (e.g., `uid`, `timestamp`, `authority_anchor`).
+
+### Gate 2: Cryptographic Fingerprinting (The Architect's Gate)
+* **Action**: Generation of a SHA-256 hash based on the validated YAML content.
+* **Verification**: This hash acts as a unique digital fingerprint, ensuring that any "Semantic Drift" or unauthorized alteration is immediately detectable.
+
+### Gate 3: Commit Finality (The Ledger Gate)
+* **Action**: The hash and the record are pushed to the `padi-authority-control` repository.
+* **Verification**: GitHub’s version control provides an immutable, timestamped audit trail of the settlement event.
+
+## 5. Conclusion: Toward Agentic Sovereignty
+By moving from documentation to **Settlement**, the Sovereign Bureau ensures that AI agents (A2UI) operate within a deterministic reality. This eliminates the risk of hallucination by providing a citable, machine-readable source of truth—anchored by the **PADI Technical Standard** (DOI: 10.5281/zenodo.18894084).
